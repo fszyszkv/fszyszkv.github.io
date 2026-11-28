@@ -1,0 +1,127 @@
+{
+  "githubUsername": "fszyszkv",
+  "discordHandle": "vesxx.ltc",
+  "discordUserId": "",
+  "availabilityStatus": "Open to Java / Web / Bot projects",
+  "profile": {
+    "title": "Java Developer · Web Developer · Discord Bot Developer",
+    "bio": "Java backend, web and Discord bot developer building reliable software.",
+    "location": "",
+    "languages": ["Java", "TypeScript", "JavaScript"],
+    "discordAvailability": "offline",
+    "discordStatus": "Usually around building something."
+  },
+  "projects": [
+    {
+      "title": "ModGuard Bot",
+      "category": "discord-bot",
+      "categoryLabel": "Discord Bot",
+      "status": "In Progress",
+      "description": "A modular moderation bot with configurable automod, audit trails, role-aware controls and clear server setup.",
+      "tags": ["Java", "JDA", "PostgreSQL", "Docker"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "title": "ModGuard Dashboard",
+      "category": "web-dev",
+      "categoryLabel": "Web Dev",
+      "status": "Planned",
+      "description": "A clean server-management dashboard for moderation rules, member insights and live bot configuration.",
+      "tags": ["TypeScript", "React", "Spring Boot", "OAuth2"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "title": "DevOps & GitHub Notifier Bot",
+      "category": "discord-bot",
+      "categoryLabel": "Discord Bot",
+      "status": "Planned",
+      "description": "Deliver actionable repository, release and deployment notifications to the right Discord channels.",
+      "tags": ["Java", "JDA", "GitHub API", "Webhooks"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "title": "Event-Driven Order & Inventory API",
+      "category": "java",
+      "categoryLabel": "Java",
+      "status": "Planned",
+      "description": "A resilient commerce backend exploring asynchronous order workflows, inventory consistency and observable services.",
+      "tags": ["Java 21", "Spring Boot 3", "RabbitMQ", "PostgreSQL", "Testcontainers"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "title": "Real-Time Collaborative Kanban Board",
+      "category": "web-dev",
+      "categoryLabel": "Web Dev",
+      "status": "Planned",
+      "description": "A responsive team workspace with shared boards, live updates and a focused, low-friction planning flow.",
+      "tags": ["TypeScript", "Next.js", "WebSockets", "Redis"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "title": "High-Performance URL Shortener & Analytics",
+      "category": "java",
+      "categoryLabel": "Java",
+      "status": "Planned",
+      "description": "A fast link service designed for reliable redirects, useful aggregate analytics and straightforward operations.",
+      "tags": ["Java 21", "Spring Boot", "Redis", "PostgreSQL", "Docker"],
+      "repoUrl": "",
+      "demoUrl": ""
+    }
+  ],
+  "certificates": [
+    {
+      "issuer": "HackerRank",
+      "title": "Java (Basic)",
+      "category": "Programming",
+      "status": "In Progress",
+      "verifyUrl": "https://www.hackerrank.com/skills-verification/java_basic"
+    },
+    {
+      "issuer": "HackerRank",
+      "title": "SQL (Basic)",
+      "category": "Databases",
+      "status": "In Progress",
+      "verifyUrl": "https://www.hackerrank.com/skills-verification/sql_basic"
+    },
+    {
+      "issuer": "freeCodeCamp",
+      "title": "Back End Development & APIs",
+      "category": "Web Development",
+      "status": "In Progress",
+      "verifyUrl": "https://www.freecodecamp.org/learn/back-end-development-and-apis/"
+    },
+    {
+      "issuer": "Oracle University",
+      "title": "Oracle Cloud Infrastructure (OCI) Foundations",
+      "category": "Cloud",
+      "status": "In Progress",
+      "verifyUrl": "https://education.oracle.com/oracle-cloud-infrastructure"
+    },
+    {
+      "issuer": "Salesforce Trailhead",
+      "title": "Generative AI Basics",
+      "category": "Artificial Intelligence",
+      "status": "In Progress",
+      "verifyUrl": "https://trailhead.salesforce.com/content/learn/modules/generative-ai-basics"
+    },
+    {
+      "issuer": "NVIDIA Academy",
+      "title": "NVIDIA SONiC & DLI AI Essentials",
+      "category": "AI & Networking",
+      "status": "In Progress",
+      "verifyUrl": "https://www.nvidia.com/en-us/training/"
+    },
+    {
+      "issuer": "Microsoft Learn",
+      "title": "Microsoft Applied Skills",
+      "category": "Cloud & Developer Tools",
+      "status": "In Progress",
+      "verifyUrl": "https://learn.microsoft.com/en-us/credentials/applied-skills/"
+    }
+  ]
+}

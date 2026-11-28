@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#02060b">
+    <meta name="description" content="Java backend, full-stack web and Discord bot developer building reliable APIs, interactive interfaces and automated systems.">
+    <title>fszyszkv.dev — Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@91,400;91,500;91,600;91,700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#profiles">Skip to portfolio</a>
+
+    <main>
+      <section class="scene" id="home" aria-label="Introduction">
+        <span class="anchor-target" id="about" aria-hidden="true"></span>
+        <div class="stage">
+          <canvas class="scene-canvas" id="scene-gl" aria-hidden="true"></canvas>
+          <canvas class="scene-canvas scene-canvas--fallback" id="scene-fallback" aria-hidden="true"></canvas>
+          <div class="scene-shade" aria-hidden="true"></div>
+          <div class="scene-grain" aria-hidden="true"></div>
+
+          <header class="site-header">
+            <a class="wordmark" href="#home" aria-label="fszyszkv.dev home">
+              <svg viewBox="0 0 30 30" role="img" aria-label="Ice crystal mark">
+                <path d="M15 2.8 25.6 9v12L15 27.2 4.4 21V9L15 2.8Z" fill="none" stroke="currentColor" stroke-width="1.25"/>
+                <path d="M15 7v16M8.1 11l13.8 8M21.9 11 8.1 19" fill="none" stroke="currentColor" stroke-width="1.15"/>
+                <circle cx="15" cy="15" r="2" fill="currentColor"/>
+              </svg>
+              <span>fszyszkv<span class="wordmark-dot">.dev</span></span>
+            </a>
+
+            <nav class="nav-pill" aria-label="Main navigation">
+              <a href="#about">About</a>
+              <a href="#profiles">Profiles</a>
+              <a href="#projects">Projects</a>
+              <a href="#certificates">Certificates</a>
+            </nav>
+
+            <a class="header-contact" href="https://github.com/fszyszkv" target="_blank" rel="noopener noreferrer" data-cursor-label="Contact">
+              Contact <span aria-hidden="true">↗</span>
+            </a>
+          </header>
+
+          <div class="scene-copy scene-copy--hero" data-scene-state="hero">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Java · Web · Discord</p>
+            <h1>Code through<br>complexity.<br><em>Build what scales.</em></h1>
+            <p class="scene-description">Java Backend, Full-Stack Web &amp; Discord Bot Developer crafting reliable APIs, interactive interfaces and automated systems.</p>
+            <a class="button button--ice" href="#profiles" data-cursor-label="Enter">
+              Explore Portfolio <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+
+          <div class="scene-copy scene-copy--mid" data-scene-state="mid" aria-hidden="true">
+            <p class="eyebrow"><span class="eyebrow-line"></span> One system, every layer</p>
+            <h2>Backend depth.<br><em>Frontend clarity.</em></h2>
+            <p class="scene-description">From Spring Boot microservices and Dockerized APIs to responsive web dashboards and real-time Discord ecosystems.</p>
+          </div>
+
+          <div class="scene-cards" data-scene-state="cards" aria-hidden="true">
+            <article class="scene-card scene-card--left">
+              <span class="card-index">01 / SYSTEMS</span>
+              <svg class="scene-card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M22 4 38 13v18L22 40 6 31V13L22 4Z" fill="none" stroke="currentColor"/>
+                <path d="M14 17h16M14 22h11M14 27h8" stroke="currentColor"/>
+              </svg>
+              <h3>Java &amp; Systems</h3>
+              <p>Spring Boot 3, Java 21, PostgreSQL, Redis, RabbitMQ, Docker &amp; Testcontainers.</p>
+            </article>
+            <article class="scene-card scene-card--right">
+              <span class="card-index">02 / EXPERIENCES</span>
+              <svg class="scene-card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect x="5.5" y="7" width="33" height="29" rx="5" fill="none" stroke="currentColor"/>
+                <path d="M6 15h32M12 11h.1M17 11h.1M15 23l-4 3 4 3M29 23l4 3-4 3M24 21l-4 10" stroke="currentColor"/>
+              </svg>
+              <h3>Web &amp; Discord</h3>
+              <p>TypeScript, React/Next.js, WebSockets, Discord.js, JDA &amp; OAuth2 integrations.</p>
+            </article>
+          </div>
+
+          <div class="scene-copy scene-copy--final" data-scene-state="final" aria-hidden="true">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Proof over promises</p>
+            <h2>Built around<br><em>real impact.</em></h2>
+            <p class="scene-description">Scroll further to inspect live profiles, completed projects and earned certifications.</p>
+          </div>
+
+          <div class="scene-footer" aria-hidden="true">
+            <span>Independent developer <span class="footer-divider">/</span> 2026</span>
+            <span class="scroll-hint"><span class="scroll-hint-line"></span> Scroll to explore</span>
+          </div>
+        </div>
+        <div class="scene-progress" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="content-section profiles-section" id="profiles">
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Find me in the wild</p>
+              <h2 id="profiles-title">Live <em>profiles.</em></h2>
+            </div>
+            <p class="section-intro">A live window into the code, community and creative work behind every build.</p>
+          </div>
+
+          <div class="profile-grid">
+            <article class="glass-card github-card reveal" aria-labelledby="github-name">
+              <div class="profile-card-top">
+                <span class="card-index">01 / GITHUB</span>
+                <span class="live-label"><span class="live-dot"></span> LIVE PROFILE</span>
+              </div>
+              <div class="github-identity">
+                <div class="avatar-ring avatar-ring--github">
+                  <img id="github-avatar" src="https://github.com/fszyszkv.png?size=240" alt="GitHub avatar for fszyszkv" loading="lazy">
+                </div>
+                <div class="identity-copy">
+                  <h3 id="github-name">fszyszkv</h3>
+                  <p class="handle">@fszyszkv <span class="verified-mark" aria-label="GitHub profile">✓</span></p>
+                </div>
+              </div>
+              <p class="profile-bio" id="github-bio">Java backend, web and Discord bot developer building reliable software.</p>
+              <div class="availability-row">
+                <span class="availability-dot"></span>
+                <span id="availability-status">Open to Java / Web / Bot projects</span>
+                <span class="location-copy" id="github-location"></span>
+              </div>
+              <div class="stats-grid" aria-label="GitHub statistics">
+                <div class="stat-item"><strong id="github-repos">—</strong><span>Public repos</span></div>
+                <div class="stat-item"><strong id="github-followers">—</strong><span>Followers</span></div>
+                <div class="stat-item"><strong id="github-stars">—</strong><span>Total stars</span></div>
+              </div>
+              <div class="languages-block">
+                <span class="small-label">TOP LANGUAGES</span>
+                <div class="tag-list" id="github-languages"><span class="tag">Java</span><span class="tag">TypeScript</span></div>
+              </div>
+              <div class="profile-card-actions">
+                <a class="button button--outline" href="https://github.com/fszyszkv" target="_blank" rel="noopener noreferrer" data-cursor-label="GitHub">
+                  Open GitHub <span aria-hidden="true">↗</span>
+                </a>
+                <span class="updated-label" id="github-updated">github.com</span>
+              </div>
+            </article>
+
+            <article class="glass-card discord-card reveal" aria-labelledby="discord-name">
+              <div class="profile-card-top">
+                <span class="card-index">02 / DISCORD</span>
+                <span class="discord-status"><span class="status-dot" id="discord-status-dot"></span><span id="discord-status-text">Checking status</span></span>
+              </div>
+              <div class="discord-identity">
+                <div class="avatar-ring avatar-ring--discord" id="discord-avatar-ring">
+                  <img id="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Discord avatar for vesxx.ltc" loading="lazy">
+                  <span class="status-orb" id="discord-status-orb" aria-hidden="true"></span>
+                </div>
+                <div class="identity-copy">
+                  <h3 id="discord-name">vesxx.ltc</h3>
+                  <p class="handle" id="discord-handle">@vesxx.ltc</p>
+                </div>
+                <svg class="discord-mark" viewBox="0 0 24 24" aria-label="Discord">
+                  <path fill="currentColor" d="M19.7 5.2A18.2 18.2 0 0 0 15.2 3.8l-.6 1.2a16.7 16.7 0 0 0-5.2 0l-.7-1.2a18.2 18.2 0 0 0-4.4 1.4C1.5 9.3.8 13.3 1.2 17.3a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.6.4a12 12 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.7-.8-8.6-3.2-12.1ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
+                </svg>
+              </div>
+              <div class="discord-custom-status" id="discord-custom-status">
+                <span class="status-quote-mark">“</span>
+                <span id="discord-status-message">Usually around building something.</span>
+              </div>
+              <div class="presence-panel" id="discord-presence">
+                <div class="presence-header">
+                  <span class="small-label">LIVE ACTIVITY</span>
+                  <span class="presence-live"><span class="live-dot"></span> LANYARD</span>
+                </div>
+                <p class="presence-title" id="presence-title">Developer mode</p>
+                <p class="presence-detail" id="presence-detail">Connect to Discord to see activity in real time.</p>
+              </div>
+              <div class="spotify-panel" id="spotify-panel" hidden>
+                <img id="spotify-art" src="" alt="" loading="lazy">
+                <div class="spotify-copy">
+                  <span class="small-label">LISTENING ON SPOTIFY</span>
+                  <strong id="spotify-track"></strong>
+                  <span id="spotify-artist"></span>
+                  <div class="spotify-progress"><span id="spotify-progress-bar"></span></div>
+                </div>
+              </div>
+              <div class="profile-card-actions discord-actions">
+                <button class="button button--outline" id="copy-discord" type="button" data-cursor-label="Copy">
+                  Copy @vesxx.ltc <span aria-hidden="true">⧉</span>
+                </button>
+                <span class="updated-label">Say hello</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section projects-section" id="projects">
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Ideas into infrastructure</p>
+              <h2>Completed <em>projects.</em></h2>
+            </div>
+            <p class="section-intro">A showcase of finished work, from distributed backends to better online communities.</p>
+          </div>
+          <div class="filter-row reveal" id="project-filters" role="group" aria-label="Filter completed projects">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All <span id="count-all">06</span></button>
+            <button class="filter-pill" type="button" data-filter="java" aria-pressed="false">Java <span id="count-java">00</span></button>
+            <button class="filter-pill" type="button" data-filter="web-dev" aria-pressed="false">Web Dev <span id="count-web-dev">00</span></button>
+            <button class="filter-pill" type="button" data-filter="discord-bot" aria-pressed="false">Discord Bot <span id="count-discord-bot">00</span></button>
+          </div>
+          <div class="project-grid" id="project-grid" aria-live="polite"></div>
+          <p class="empty-state" id="projects-empty" role="status" hidden>Completed projects will appear here.</p>
+          <noscript><p class="noscript-note">Enable JavaScript to load project details from portfolio.json.</p></noscript>
+        </div>
+      </section>
+
+      <section class="content-section certificates-section" id="certificates">
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Earned credentials</p>
+              <h2>Verified <em>certificates.</em></h2>
+            </div>
+            <p class="section-intro">Certificates appear here once they are marked Earned in portfolio.json.</p>
+          </div>
+          <div class="certificate-grid" id="certificate-grid"></div>
+          <p class="empty-state" id="certificates-empty" role="status" hidden>Earned certificates will appear here.</p>
+          <noscript><p class="noscript-note">Enable JavaScript to load certificates from portfolio.json.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="wordmark footer-wordmark" href="#home">
+          <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2.8 25.6 9v12L15 27.2 4.4 21V9L15 2.8Z" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M15 7v16M8.1 11l13.8 8M21.9 11 8.1 19" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="15" cy="15" r="2" fill="currentColor"/></svg>
+          <span>fszyszkv<span class="wordmark-dot">.dev</span></span>
+        </a>
+        <span>Built for the long run <span class="footer-divider">/</span> © <span id="current-year">2026</span></span>
+        <a class="back-to-top" href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div class="preloader" id="preloader" aria-live="polite" aria-label="Loading ice cave scene">
+      <div class="preloader-ice" aria-hidden="true"></div>
+      <span class="preloader-label">A world in the making</span>
+      <span class="preloader-count"><span id="preloader-count">0</span><i>%</i></span>
+      <div class="preloader-track"><span id="preloader-bar"></span></div>
+    </div>
+    <svg class="svg-definitions" aria-hidden="true" focusable="false">
+      <filter id="frost-noise-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor-orbit"></span>
+      <span class="cursor-dot"></span>
+      <span class="cursor-label"></span>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
