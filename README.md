@@ -10,9 +10,9 @@ A static, zero-build-step developer portfolio for GitHub Pages. Edit `portfolio.
 
 ## Add projects or certificates
 
-Edit `portfolio.json` and add an object to `projects` or `certificates`, following the existing entries. Projects use `title`, `category` (`java`, `web-dev`, or `discord-bot`), `categoryLabel`, `status`, `description`, `tags`, `repoUrl` and `demoUrl`. Leave a link empty to omit that action.
+Edit `portfolio.json` and add an object to `projects` or `certificates`, following the existing entries. Projects are only displayed when `status` is `Completed`. The renderer accepts category labels such as `Java Dev`, `Web Dev` and `Discord Bot`, and either a `tags` or `tech` array for technology labels. `repoUrl` and `demoUrl` are optional; leave them out to omit those actions.
 
-Certificates use `issuer`, `title`, `category`, `status` (`Earned` or `In Progress`) and `verifyUrl`. Use **Earned** only after completing the credential, and link to its individual verification page when available.
+Certificates use `issuer`, `title`, `category`, `status` (`Earned` or `In Progress`) and `verifyUrl`. Only certificates marked **Earned** are displayed. Add an optional `imageUrl` to show official badge artwork; entries without one get a generated credential illustration. Link to the individual verification page when available.
 
 ## Enable GitHub Pages
 

@@ -60,7 +60,8 @@
       "issuer": "Salesforce Trailhead",
       "category": "AI Essentials",
       "status": "Earned",
-      "verifyUrl": "https://www.salesforce.com/trailblazer/be5dfjtkza2syj5kbn"
+      "verifyUrl": "https://www.salesforce.com/trailblazer/be5dfjtkza2syj5kbn",
+      "imageUrl": "https://res.cloudinary.com/hy4kyit2a/f_auto/fl_lossy/q_70/learn/modules/generative-ai-basics/0248fd867bc9e6f03b0562e4e43f2595_badge.png"
     },
     {
       "id": "hr-java-basic",

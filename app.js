@@ -475,7 +475,28 @@
   function renderProjects(projects, filter = "all") {
     const grid = document.getElementById("project-grid");
     grid.replaceChildren();
-    const completedProjects = projects.filter((project) => project.status === "Completed");
+    const categoryMap = {
+      "Discord Bot": "discord-bot",
+      "Web Dev": "web-dev",
+      "Java Dev": "java",
+      Java: "java"
+    };
+    const categoryLabels = {
+      "discord-bot": "Discord Bot",
+      "web-dev": "Web Dev",
+      java: "Java"
+    };
+    const completedProjects = projects
+      .filter((project) => project.status === "Completed")
+      .map((project) => {
+        const category = categoryMap[project.category] || project.category;
+        return {
+          ...project,
+          category,
+          categoryLabel: project.categoryLabel || categoryLabels[category] || project.category,
+          tags: project.tags || project.tech || []
+        };
+      });
     const visibleProjects = filter === "all" ? completedProjects : completedProjects.filter((project) => project.category === filter);
     const emptyState = document.getElementById("projects-empty");
     const filters = document.getElementById("project-filters");
@@ -546,6 +567,7 @@
     emptyState.hidden = earnedCertificates.length > 0;
     earnedCertificates.forEach((certificate) => {
       const card = makeElement("article", "certificate-card reveal");
+      card.append(createCertificateArtwork(certificate));
       card.append(
         makeElement("p", "issuer", certificate.issuer),
         makeElement("h3", "", certificate.title)
@@ -564,14 +586,132 @@
     });
   }
 
+  function createCertificateArtwork(certificate) {
+    const artwork = makeElement("div", "certificate-artwork");
+    const showIllustration = () => {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNamespace, "svg");
+      svg.setAttribute("viewBox", "0 0 640 250");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", `${certificate.issuer} ${certificate.title} credential artwork`);
+
+      const background = document.createElementNS(svgNamespace, "rect");
+      background.setAttribute("width", "640");
+      background.setAttribute("height", "250");
+      background.setAttribute("rx", "24");
+      background.setAttribute("fill", "#0b1b2b");
+      svg.append(background);
+
+      const frame = document.createElementNS(svgNamespace, "rect");
+      frame.setAttribute("x", "10");
+      frame.setAttribute("y", "10");
+      frame.setAttribute("width", "620");
+      frame.setAttribute("height", "230");
+      frame.setAttribute("rx", "18");
+      frame.setAttribute("fill", "none");
+      frame.setAttribute("stroke", "rgba(151, 199, 245, .45)");
+      svg.append(frame);
+
+      const seal = document.createElementNS(svgNamespace, "circle");
+      seal.setAttribute("cx", "112");
+      seal.setAttribute("cy", "125");
+      seal.setAttribute("r", "60");
+      seal.setAttribute("fill", "rgba(97, 166, 246, .12)");
+      seal.setAttribute("stroke", "#61a6f6");
+      seal.setAttribute("stroke-width", "3");
+      svg.append(seal);
+
+      const sealText = document.createElementNS(svgNamespace, "text");
+      sealText.setAttribute("x", "112");
+      sealText.setAttribute("y", "140");
+      sealText.setAttribute("text-anchor", "middle");
+      sealText.setAttribute("fill", "#b8dcff");
+      sealText.setAttribute("font-size", "48");
+      sealText.textContent = "✓";
+      svg.append(sealText);
+
+      const label = document.createElementNS(svgNamespace, "text");
+      label.setAttribute("x", "205");
+      label.setAttribute("y", "82");
+      label.setAttribute("fill", "#91c5fa");
+      label.setAttribute("font-size", "17");
+      label.setAttribute("font-family", "Arial, sans-serif");
+      label.setAttribute("letter-spacing", "4");
+      label.textContent = "CREDENTIAL BADGE";
+      svg.append(label);
+
+      const issuer = document.createElementNS(svgNamespace, "text");
+      issuer.setAttribute("x", "205");
+      issuer.setAttribute("y", "119");
+      issuer.setAttribute("fill", "rgba(255,255,255,.63)");
+      issuer.setAttribute("font-size", "18");
+      issuer.setAttribute("font-family", "Arial, sans-serif");
+      issuer.textContent = certificate.issuer;
+      svg.append(issuer);
+
+      const title = document.createElementNS(svgNamespace, "text");
+      title.setAttribute("x", "205");
+      title.setAttribute("y", "160");
+      title.setAttribute("fill", "#ffffff");
+      title.setAttribute("font-size", "23");
+      title.setAttribute("font-family", "Arial, sans-serif");
+      title.setAttribute("font-weight", "600");
+      title.setAttribute("textLength", "400");
+      title.setAttribute("lengthAdjust", "spacingAndGlyphs");
+      title.textContent = certificate.title;
+      svg.append(title);
+      artwork.replaceChildren(svg);
+    };
+
+    if (!certificate.imageUrl) {
+      showIllustration();
+      return artwork;
+    }
+
+    let imageUrl;
+    try {
+      imageUrl = new URL(certificate.imageUrl);
+    } catch (error) {
+      console.info("Invalid certificate artwork URL; using generated credential artwork.", error);
+      showIllustration();
+      return artwork;
+    }
+    if (imageUrl.protocol !== "https:" && imageUrl.protocol !== "http:") {
+      console.info("Unsupported certificate artwork URL; using generated credential artwork.");
+      showIllustration();
+      return artwork;
+    }
+
+    const image = makeElement("img");
+    image.src = imageUrl.href;
+    image.alt = `${certificate.issuer} badge for ${certificate.title}`;
+    image.loading = "lazy";
+    image.addEventListener("error", showIllustration, { once: true });
+    artwork.append(image);
+    return artwork;
+  }
+
   async function loadConfig() {
-    const response = await fetch("portfolio.json", { cache: "no-cache" });
+    const response = await fetch(`portfolio.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`portfolio.json returned ${response.status}`);
     return response.json();
   }
 
   function applyConfig(data) {
-    config = data;
+    const profile = data.profile || {};
+    config = {
+      ...data,
+      profile: {
+        bio: profile.bio || "Java backend, web and Discord bot developer building reliable software.",
+        location: profile.location || "",
+        languages: Array.isArray(profile.languages) ? profile.languages : ["Java", "TypeScript"],
+        discordAvailability: profile.discordAvailability || "offline",
+        discordStatus: profile.discordStatus || "Usually around building something."
+      }
+    };
+    if (!Array.isArray(config.projects) || !Array.isArray(config.certificates)) {
+      throw new Error("portfolio.json must include projects and certificates arrays.");
+    }
     document.title = `${data.githubUsername}.dev — Developer Portfolio`;
     document.getElementById("availability-status").textContent = data.availabilityStatus;
     document.querySelectorAll(".wordmark > span").forEach((wordmark) => {
@@ -588,9 +728,9 @@
     document.getElementById("discord-name").textContent = data.discordHandle;
     document.getElementById("discord-handle").textContent = `@${data.discordHandle}`;
     document.getElementById("discord-avatar").alt = `Discord avatar for ${data.discordHandle}`;
-    document.getElementById("discord-status-message").textContent = data.profile.discordStatus;
-    const staticStatus = ["online", "idle", "dnd", "offline"].includes(data.profile.discordAvailability)
-      ? data.profile.discordAvailability
+    document.getElementById("discord-status-message").textContent = config.profile.discordStatus;
+    const staticStatus = ["online", "idle", "dnd", "offline"].includes(config.profile.discordAvailability)
+      ? config.profile.discordAvailability
       : "offline";
     document.querySelector(".discord-card").dataset.status = staticStatus;
     document.getElementById("discord-avatar-ring").dataset.status = staticStatus;
@@ -598,13 +738,13 @@
     document.getElementById("discord-status-text").textContent = staticStatus === "dnd"
       ? "Do not disturb"
       : `${staticStatus[0].toUpperCase()}${staticStatus.slice(1)}`;
-    document.getElementById("github-bio").textContent = data.profile.bio;
-    document.getElementById("github-location").textContent = data.profile.location;
+    document.getElementById("github-bio").textContent = config.profile.bio;
+    document.getElementById("github-location").textContent = config.profile.location;
     const languages = document.getElementById("github-languages");
     languages.replaceChildren();
-    (data.profile.languages || []).slice(0, 5).forEach((language) => languages.append(makeElement("span", "tag", language)));
-    renderProjects(data.projects);
-    renderCertificates(data.certificates);
+    config.profile.languages.slice(0, 5).forEach((language) => languages.append(makeElement("span", "tag", language)));
+    renderProjects(config.projects);
+    renderCertificates(config.certificates);
     document.getElementById("copy-discord").textContent = `Copy @${data.discordHandle} `;
     document.getElementById("copy-discord").append(makeElement("span", "", "⧉"));
     document.getElementById("current-year").textContent = String(new Date().getFullYear());
@@ -633,7 +773,7 @@
       if (!Array.isArray(repos)) throw new Error("GitHub repository response was not a list.");
       document.getElementById("github-name").textContent = user.name || user.login || username;
       document.querySelector(".github-card .handle").firstChild.textContent = `@${user.login || username} `;
-      document.getElementById("github-bio").textContent = user.bio || config.profile.bio;
+        document.getElementById("github-bio").textContent = user.bio || config.profile.bio;
       document.getElementById("github-avatar").src = user.avatar_url || `https://github.com/${encodeURIComponent(username)}.png?size=240`;
       document.getElementById("github-repos").textContent = numberFormat.format(user.public_repos || 0);
       document.getElementById("github-followers").textContent = numberFormat.format(user.followers || 0);
@@ -732,7 +872,7 @@
   }
 
   async function connectDiscord() {
-    const userId = config.discordUserId.trim();
+    const userId = String(config.discordUserId || "").trim();
     if (!userId) {
       console.info("Discord presence is static. Add a Discord User ID to portfolio.json and join discord.gg/lanyard to enable live presence.");
       return;

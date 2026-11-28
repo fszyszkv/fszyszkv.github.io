@@ -1241,8 +1241,37 @@ a {
 }
 
 .certificate-card {
-  min-height: 13.5rem;
+  min-height: 18rem;
   padding: 1.2rem;
+}
+
+.certificate-artwork {
+  display: grid;
+  height: 8.5rem;
+  margin-bottom: 1.05rem;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(97, 166, 246, 0.13), transparent 75%),
+    rgba(2, 6, 11, 0.43);
+}
+
+.certificate-artwork img,
+.certificate-artwork svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.certificate-artwork img {
+  padding: 0.4rem;
+  object-fit: contain;
+}
+
+.certificate-artwork svg {
+  object-fit: cover;
 }
 
 .certificate-card .issuer {
