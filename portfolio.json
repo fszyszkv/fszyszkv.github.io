@@ -3,125 +3,104 @@
   "discordHandle": "vesxx.ltc",
   "discordUserId": "1563888563383173133",
   "availabilityStatus": "Open to Java / Web / Bot projects",
-  "profile": {
-    "title": "Java Developer · Web Developer · Discord Bot Developer",
-    "bio": "Java backend, web and Discord bot developer building reliable software.",
-    "location": "",
-    "languages": ["Java", "TypeScript", "JavaScript"],
-    "discordAvailability": "offline",
-    "discordStatus": "Usually around building something."
-  },
   "projects": [
     {
+      "id": "modguard-bot",
       "title": "ModGuard Bot",
-      "category": "discord-bot",
-      "categoryLabel": "Discord Bot",
+      "category": "Discord Bot",
       "status": "In Progress",
-      "description": "A modular moderation bot with configurable automod, audit trails, role-aware controls and clear server setup.",
-      "tags": ["Java", "JDA", "PostgreSQL", "Docker"],
-      "repoUrl": "",
-      "demoUrl": ""
+      "description": "Advanced server administration, ticketer and automoderator utilizing Redis for rapid anti-spam filtering.",
+      "tech": ["TypeScript", "Discord.js", "PostgreSQL", "Redis", "Docker"]
     },
     {
+      "id": "modguard-dashboard",
       "title": "ModGuard Dashboard",
-      "category": "web-dev",
-      "categoryLabel": "Web Dev",
-      "status": "Planned",
-      "description": "A clean server-management dashboard for moderation rules, member insights and live bot configuration.",
-      "tags": ["TypeScript", "React", "Spring Boot", "OAuth2"],
-      "repoUrl": "",
-      "demoUrl": ""
+      "category": "Web Dev",
+      "status": "In Progress",
+      "description": "Responsive client panel for ModGuard bot configuration, leveraging Discord OAuth2 and real-time logs.",
+      "tech": ["Next.js", "TypeScript", "Tailwind CSS", "OAuth2"]
     },
     {
-      "title": "DevOps & GitHub Notifier Bot",
-      "category": "discord-bot",
-      "categoryLabel": "Discord Bot",
+      "id": "github-notifier",
+      "title": "DevOps & GitHub Bot",
+      "category": "Java Dev",
       "status": "Planned",
-      "description": "Deliver actionable repository, release and deployment notifications to the right Discord channels.",
-      "tags": ["Java", "JDA", "GitHub API", "Webhooks"],
-      "repoUrl": "",
-      "demoUrl": ""
+      "description": "DevOps assistant bridge sending real-time secure hook embeds with active commit assignment buttons.",
+      "tech": ["Java 21", "Spring Boot", "JDA", "Webhooks", "HMAC"]
     },
     {
-      "title": "Event-Driven Order & Inventory API",
-      "category": "java",
-      "categoryLabel": "Java",
+      "id": "order-api",
+      "title": "Event-Driven Order API",
+      "category": "Java Dev",
       "status": "Planned",
-      "description": "A resilient commerce backend exploring asynchronous order workflows, inventory consistency and observable services.",
-      "tags": ["Java 21", "Spring Boot 3", "RabbitMQ", "PostgreSQL", "Testcontainers"],
-      "repoUrl": "",
-      "demoUrl": ""
+      "description": "Scalable checkout backend system utilizing message queues for reliable, async order processing.",
+      "tech": ["Java 21", "Spring Boot", "RabbitMQ", "PostgreSQL", "Testcontainers"]
     },
     {
-      "title": "Real-Time Collaborative Kanban Board",
-      "category": "web-dev",
-      "categoryLabel": "Web Dev",
+      "id": "kanban-board",
+      "title": "Real-Time Kanban Board",
+      "category": "Web Dev",
       "status": "Planned",
-      "description": "A responsive team workspace with shared boards, live updates and a focused, low-friction planning flow.",
-      "tags": ["TypeScript", "Next.js", "WebSockets", "Redis"],
-      "repoUrl": "",
-      "demoUrl": ""
+      "description": "Collaborative, live board with full drag and drop capabilities, powered by real-time WebSockets.",
+      "tech": ["React", "Next.js", "WebSockets", "Playwright", "Tailwind"]
     },
     {
-      "title": "High-Performance URL Shortener & Analytics",
-      "category": "java",
-      "categoryLabel": "Java",
+      "id": "url-shortener",
+      "title": "URL Shortener & Analytics",
+      "category": "Java Dev",
       "status": "Planned",
-      "description": "A fast link service designed for reliable redirects, useful aggregate analytics and straightforward operations.",
-      "tags": ["Java 21", "Spring Boot", "Redis", "PostgreSQL", "Docker"],
-      "repoUrl": "",
-      "demoUrl": ""
+      "description": "High-performance shortener protecting redirect lookups via Redis cache and monitoring traffic with Prometheus.",
+      "tech": ["Java 21", "Spring Boot", "Redis", "Prometheus", "React"]
     }
   ],
   "certificates": [
     {
-      "issuer": "HackerRank",
+      "id": "salesforce-genai",
+      "title": "Generative AI Basics",
+      "issuer": "Salesforce Trailhead",
+      "category": "AI Essentials",
+      "status": "Earned",
+      "verifyUrl": "https://www.salesforce.com/trailblazer/be5dfjtkza2syj5kbn"
+    },
+    {
+      "id": "hr-java-basic",
       "title": "Java (Basic)",
-      "category": "Programming",
+      "issuer": "HackerRank",
+      "category": "Java Dev",
       "status": "In Progress",
       "verifyUrl": "https://www.hackerrank.com/skills-verification/java_basic"
     },
     {
-      "issuer": "HackerRank",
+      "id": "hr-sql-basic",
       "title": "SQL (Basic)",
-      "category": "Databases",
+      "issuer": "HackerRank",
+      "category": "Database Essentials",
       "status": "In Progress",
       "verifyUrl": "https://www.hackerrank.com/skills-verification/sql_basic"
     },
     {
-      "issuer": "freeCodeCamp",
+      "id": "fcc-backend-apis",
       "title": "Back End Development & APIs",
-      "category": "Web Development",
+      "issuer": "freeCodeCamp",
+      "category": "Web Dev",
       "status": "In Progress",
       "verifyUrl": "https://www.freecodecamp.org/learn/back-end-development-and-apis/"
     },
     {
+      "id": "oracle-oci-foundations",
+      "title": "OCI Foundations",
       "issuer": "Oracle University",
-      "title": "Oracle Cloud Infrastructure (OCI) Foundations",
-      "category": "Cloud",
+      "category": "Cloud Essentials",
       "status": "In Progress",
-      "verifyUrl": "https://education.oracle.com/oracle-cloud-infrastructure"
+      "verifyUrl": "https://education.oracle.com/oracle-cloud-infrastructure-foundations-associate-rel-2024/pexam_1Z0-1085-24"
     },
     {
-      "issuer": "Salesforce Trailhead",
-      "title": "Generative AI Basics",
-      "category": "Artificial Intelligence",
-      "status": "In Progress",
-      "verifyUrl": "https://trailhead.salesforce.com/content/learn/modules/generative-ai-basics"
-    },
-    {
+      "id": "nvidia-sonic",
+      "title": "NVIDIA SONiC Infrastructure Essentials",
       "issuer": "NVIDIA Academy",
-      "title": "NVIDIA SONiC & DLI AI Essentials",
-      "category": "AI & Networking",
+      "category": "Infrastructure",
       "status": "In Progress",
-      "verifyUrl": "https://www.nvidia.com/en-us/training/"
-    },
-    {
-      "issuer": "Microsoft Learn",
-      "title": "Microsoft Applied Skills",
-      "category": "Cloud & Developer Tools",
-      "status": "In Progress",
-      "verifyUrl": "https://learn.microsoft.com/en-us/credentials/applied-skills/"
+      "verifyUrl": "https://academy.nvidia.com/"
     }
   ]
 }
